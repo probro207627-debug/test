@@ -1,0 +1,27 @@
+<footer class="zb-footer">
+  <div class="zb-footer__inner">
+    <div class="zb-footer__brand">
+      <span class="zb-brand__text">ZenBoost<span class="zb-brand__accent">VPN</span></span>
+      <p>Тихий, быстрый и приватный туннель в интернет. Без логов, без лишних вопросов.</p>
+    </div>
+    <div class="zb-footer__col">
+      <h4>Сервис</h4>
+      <a href="{% url 'core:home' %}#plans">Тарифы</a>
+      <a href="{% url 'core:home' %}#servers">Серверы</a>
+      <a href="{% url 'core:home' %}#faq">Вопросы</a>
+    </div>
+    <div class="zb-footer__col">
+      <h4>Аккаунт</h4>
+      <a href="{% url 'accounts:login' %}">Войти</a>
+      <a href="{% url 'accounts:register' %}">Регистрация</a>
+    </div>
+    <div class="zb-footer__col">
+      <h4>Поддержка</h4>
+      <a href="mailto:{{ SUPPORT_EMAIL }}">{{ SUPPORT_EMAIL }}</a>
+    </div>
+  </div>
+  <div class="zb-footer__bottom">
+    <span>© {% now "Y" %} ZenBoost VPN</span>
+    <span class="zb-footer__pulse">● статус сети: стабильно</span>
+  </div>
+</footer>

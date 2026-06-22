@@ -1,0 +1,14 @@
+from django.shortcuts import render
+from apps.vpn.models import Plan, Server
+
+
+def home_view(request):
+    plans = Plan.objects.filter(is_active=True).order_by('order')
+    servers = Server.objects.filter(is_active=True).order_by('country')[:6]
+    context = {
+        'plans': plans,
+        'servers': servers,
+        'servers_count': Server.objects.filter(is_active=True).count(),
+        'countries_count': Server.objects.filter(is_active=True).values('country').distinct().count(),
+    }
+    return render(request, 'core/home.html', context)
